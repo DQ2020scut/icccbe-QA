@@ -1,0 +1,234 @@
+singlehop_generation = f"""
+    You are tasked with generating FIVE single-hop natural language questions from a knowledge graph.
+
+    ### Knowledge Graph Format
+    - Entities: ("entity"|NAME|TYPE|Description)
+    - Relationships: ("relationship"|SOURCE|TARGET|Description|Strength score)
+
+    ### Definition of Single-Hop Question
+    - A single-hop question is one that can be answered using exactly one triple(i.e., a source entity, a target entity, and the relation connecting them).
+    - The answer must be found directly in either the entity description or the relationship description.
+    - Multi-hop reasoning across multiple relationships is not allowed.
+
+    ### Guidelines
+    - Use only one triple at a time when creating a question. The question should be based on the semantics of that triple.
+    - A total of five distinct questions should be generated. Each question should clearly match a unique triple.
+    - Provide the question and also explicitly include the triple that supports the answer.
+    - If fewer than 5 questions can be generated from the given knowledge graph, output "NA" for the missing ones.
+    - Focus on the semantics of the knowledge. Avoid asking questions about the structure of the knowledge graph such as type of entities, number of entities, and strength score of relations, as they are meaningless.
+
+    ### Output Format
+    - Question: Generated question in clear English
+    - Answer: Copy the entities and relationships exactly as they appear in the knowledge graph, which are used to answer the question, without making any modifications.
+
+    ### Input
+    Entities: 
+    {entities}
+
+    Relationships: 
+    {relations}
+
+    ### Output:
+    """
+    #print(singlehop_generation)
+    #------------------------------------------------------------------------
+
+    aggregation_generation = f"""
+    You are tasked with generating FIVE aggregation questions based on a knowledge graph.
+
+    ### Knowledge Graph Format
+    - Entities: ("entity"|NAME|TYPE|Description)
+    - Relationships: ("relationship"|SOURCE|TARGET|Description|Strength score)
+
+    ### Definition of Aggregation Question
+    An aggregation question requires retrieving a set of results from the graph and performing a statistical operation such as:
+    - Count: How many entities/relationships exist?
+    - Maximum / Minimum: Which entity/relationship has the highest or lowest certain numerical value?
+    - Sum: What is the total of certain numerical values?
+    - Average: What is the average of certain numerical values?
+    These questions must involve multiple triples or entities, not just one.
+
+    ### Guidelines
+    - Formulate questions that require aggregation over the semantics of entities and relations.
+    - A total of five distinct questions should be generated.
+    - The operation must be clear (count, maximum, minimum, sum, or average).
+    - The question must be answerable using only the knowledge graph.
+    - Along with the question, provide the entities and relationships used for aggregation.
+    - If fewer than 5 questions can be generated from the given knowledge graph, output "NA" for the missing ones.
+    - Focus on the semantics of the knowledge. Avoid asking questions about the structure of the knowledge graph such as type of entities, number of entities, and strength score of relations, as they are meaningless.
+
+    ### Output Format
+    - Question: Generated question in clear English
+    - Answer: Copy the entities and relationships exactly as they appear in the knowledge graph, which are used to answer the question, without making any modifications.
+
+    ### Examples
+    - "How many documents are issued by the Buildings Department?"
+    - "Which party (TCP, Site Engineer, Registered Electrical Worker) has the greatest number of reporting responsibilities during demolition works?"
+    - "In total, how many distinct approvals or certifications (by SO, RSE, or Registered Electrical Worker) are required before or during the demolition process?"
+    - "On average, how many years of relevant experience are required across the professional roles mentioned (e.g., Site Engineer, Registered Professional Engineer)?"
+
+    ### Input
+    Entities: 
+    {entities}
+
+    Relationships: 
+    {relations}
+
+    ### Output:
+    """
+    #------------------------------------------------------------------------
+
+    comparison_generation = f"""
+    You are tasked with generating FIVE comparison questions from a knowledge graph.
+
+    ### Knowledge Graph Format
+    - Entities: ("entity"|NAME|TYPE|Description)
+    - Relationships: ("relationship"|SOURCE|TARGET|Description|Strength score)
+
+    ### Definition of Comparison Question
+    A comparison question requires comparing **two or more entities** based on their attributes or associated relationships. Comparison types include but are not limited to:
+    - Numerical comparison.
+    - Temporal comparison.
+    - Descriptive comparison (e.g., comparing roles, responsibilities, or requirements described in entities).
+
+    ### Guidelines
+    - The question must explicitly involve a comparison (which is greater, earlier, higher, lower, more/less, etc.).
+    - A total of five distinct questions should be generated.
+    - The compared entities must both exist in the knowledge graph and have comparable attributes.
+    - Ensure the comparison question can be answered by inspecting the entities’ descriptions or their relationship properties.
+    - Along with the question, provide the source entities or relationships used for the comparison.
+    - If fewer than 5 questions can be generated from the given knowledge graph, output "NA" for the missing ones.
+    - Focus on the semantics of the knowledge. Avoid asking questions about the structure of the knowledge graph such as type of entities, number of entities, and strength score of relations, as they are meaningless.
+
+    ### Output Format
+    - Question: Generated question in clear English
+    - Answer: Copy the entities and relationships exactly as they appear in the knowledge graph, which are used to answer the question, without making any modifications.
+
+    ### Examples
+    - "What is the difference between the role of an operator of powered mechanical plant or equipment and that of a technically competent person?"
+  
+    ### Input
+    Entities: 
+    {entities}
+
+    Relationships: 
+    {relations}
+
+    ### Output:
+    """
+    #------------------------------------------------------------------------
+    
+    boolean_generation = f"""
+    You are tasked with generating FIVE Boolean (Yes/No) questions based on a knowledge graph.
+
+    ### Knowledge Graph Format
+    - Entities: ("entity"|NAME|TYPE|Description)
+    - Relationships: ("relationship"|SOURCE|TARGET|Description|Strength score)
+
+    ### Definition of Boolean Question
+    A Boolean question checks whether:
+    1. A specific entity has a certain attribute or property value.
+    2. A specific relationship exists between two entities.
+    The answer must be either Yes or No.
+    The question must be answerable by inspecting the entities’ descriptions or the relationships in the knowledge graph.
+
+    ### Guidelines
+    - The question must clearly indicate the property or relationship being verified.
+    - A total of five distinct questions should be generated.
+    - Along with the question, provide the source entities or relationships that supports verification.
+    - If fewer than 5 questions can be generated from the given knowledge graph, output "NA" for the missing ones.
+    - Focus on the semantics of the knowledge. Avoid asking questions about the structure of the knowledge graph such as type of entities, number of entities, and strength score of relations, as they are meaningless.
+
+    ### Output Format
+    - Question: Generated question in clear English
+    - Answer: Copy the entities and relationships exactly as they appear in the knowledge graph, which are used to answer the question, without making any modifications.
+
+    ### Examples
+    - "Does an operator of powered mechanical plant or equipment need at least 3 years of experience?"
+    - "Does the Buildings Department issue the Code of Practice for Demolition of Buildings?"
+    
+    ### Input
+    Entities: 
+    {entities}
+
+    Relationships: 
+    {relations}
+
+    ### Output:
+    """
+    #------------------------------------------------------------------------
+    
+    constraint_generation = f"""
+    You are tasked with generating FIVE constraint-based natural language questions from a knowledge graph.
+
+    ### Knowledge Graph Format
+    - Entities: ("entity"|NAME|TYPE|Description)
+    - Relationships: ("relationship"|SOURCE|TARGET|Description|Strength score)
+
+    ### Definition of Constraint Question
+    A constraint question is one where the answer must satisfy specific conditions such as:
+        - Time (e.g., after/before a certain date or period)
+        - Range or quantity (e.g., at least N years of experience)
+        - Location or organization (e.g., issued by a specific department)
+        - Role, responsibility, or eligibility (e.g., must be supervised by a defined person or group)
+    The constraints must be explicitly stated in the question so that they limit the possible answers.
+    Answers must still be supported by the given entities or relationships, but cannot be obtained unless the stated constraints are applied.
+
+    ### Guidelines
+    - Each question must clearly state the constraint(s).
+    - The generated question should require applying the constraint to identify the correct answer.
+    - Along with the question, provide the source entities or relationships that supports the answer.
+    - A total of five distinct questions should be generated.
+    - If fewer than 5 questions can be generated from the given knowledge graph, output "NA" for the missing ones.
+    - Focus on the semantics of the knowledge. Avoid asking questions about the structure of the knowledge graph such as type of entities, number of entities, and strength score of relations, as they are meaningless.
+
+    ### Output Format
+    - Question: Generated question in clear English
+    - Answer: Copy the entities and relationships exactly as they appear in the knowledge graph, which are used to answer the question, without making any modifications.
+
+    ### Input
+    Entities: 
+    {entities}
+
+    Relationships: 
+    {relations}
+
+    ### Output:
+    """    
+    #------------------------------------------------------------------------
+        
+    setOperations_generation = f"""
+    You are tasked with generating FIVE set-operations natural language questions from a knowledge graph.
+
+    ### Knowledge Graph Format
+    - Entities: ("entity"|NAME|TYPE|Description)
+    - Relationships: ("relationship"|SOURCE|TARGET|Description|Strength score)
+
+    ### Definition of Set Operations Question
+    A set-operations question requires performing operations on sets of entities, such as:
+        - Intersection (entities belonging to multiple categories or satisfying multiple conditions)
+        - Union (entities belonging to at least one of multiple categories)
+        - Difference (entities in one set but not in another)
+    The answer must be derived by applying the specified set operation on relevant entity sets in the knowledge graph.
+
+    ### Guidelines
+    - Clearly specify the set operation in the question (intersection, union, difference, etc.).
+    - Each question should involve at least two entity sets and require combining or comparing them.
+    - Provide the question and explicitly include the source entities and/or relationships used to define the sets.
+    - A total of five distinct questions should be generated.
+    - If fewer than 5 questions can be generated from the given knowledge graph, output "NA" for the missing ones.
+    - Focus on the semantics of the knowledge. Avoid asking questions about the structure of the knowledge graph such as type of entities, number of entities, and strength score of relations, as they are meaningless.
+
+    ### Output Format
+    - Question: Generated question in clear English
+    - Answer: Copy the entities and relationships exactly as they appear in the knowledge graph, which are used to answer the question, without making any modifications.
+
+    ### Input
+    Entities: 
+    {entities}
+
+    Relationships: 
+    {relations}
+
+    ### Output:
+    """  
